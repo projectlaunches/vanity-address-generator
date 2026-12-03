@@ -76,7 +76,7 @@ The speed doesn't depend on pattern length, but the time per result does. Each h
 - **Windows 11**, Intel 16-thread laptop CPU
 - **NVIDIA GeForce RTX 3050 Ti Laptop** (NVIDIA driver OpenCL)
 - **Intel UHD Graphics** (integrated; Intel driver OpenCL)
-- **AMD Radeon 780M** (integrated; AMD driver OpenCL) with an AMD Ryzen 7 270 CPU: Solana vanity at 11–12M/s on the GPU, 595K/s on the CPU
+- **AMD Radeon 780M** (integrated; AMD driver OpenCL) with an AMD Ryzen 7 270 CPU: Solana vanity 11–12M/s and EVM wallet 71M/s on the GPU (Solana 595K/s and EVM 17M/s on the CPU)
 - Simulated PCs with no OpenCL and with a broken OpenCL driver: the app falls back to the CPU.
 
 Every GPU engine passes GPU-vs-CPU equivalence tests on the NVIDIA and Intel GPUs above.

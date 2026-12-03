@@ -51,7 +51,7 @@ pub fn seed(key: &[u8; 32], index: u64) -> [u8; 32] {
 pub const CHACHA_CL: &str = r#"
 #define CC_QR(a,b,c,d) a+=b; d^=a; d=rotate(d,16u); c+=d; b^=c; b=rotate(b,12u); a+=b; d^=a; d=rotate(d,8u); c+=d; b^=c; b=rotate(b,7u);
 // 32-byte seed number `index` under key k[8]: writes 8 little-endian words.
-inline void addrgen_seed(__constant const uint *k, ulong index, uint *out) {
+static inline void addrgen_seed(__constant const uint *k, ulong index, uint *out) {
     ulong b = index >> 1;
     uint x0=0x61707865u, x1=0x3320646eu, x2=0x79622d32u, x3=0x6b206574u;
     uint x4=k[0], x5=k[1], x6=k[2], x7=k[3], x8=k[4], x9=k[5], x10=k[6], x11=k[7];

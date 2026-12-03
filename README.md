@@ -80,7 +80,7 @@ The speed doesn't depend on pattern length, but the time per result does. Each h
 
 Every GPU engine passes GPU-vs-CPU equivalence tests on both GPUs above.
 
-**Other GPUs (AMD Radeon, other Intel or NVIDIA generations) haven't been tested.** Each vendor ships its own OpenCL compiler, and they don't all behave the same. While building this, Intel's compiler mis-handled one piece of the math, and the code had to be adjusted. Your results can't be wrong on any GPU, because every GPU hit is re-checked on the CPU before it's shown. A misbehaving GPU just finds nothing, or runs slower than it should. If a run goes far past the expected effort, the app warns you; try another device and please open an issue with your GPU model.
+**Other GPUs (AMD Radeon, other Intel or NVIDIA generations) haven't been tested.** Each vendor ships its own OpenCL compiler, and they don't all behave the same. While building this, Intel's compiler mis-handled one piece of the math, and the code had to be adjusted. AMD's compiler rejected v1.0.0's GPU code on a Radeon 780M; v1.0.1 fixes that, and every GPU program now compiles for AMD's RDNA3 target. Your results can't be wrong on any GPU, because every GPU hit is re-checked on the CPU before it's shown. A misbehaving GPU just finds nothing, or runs slower than it should. If a run goes far past the expected effort, the app warns you; try another device and please open an issue with your GPU model.
 
 To check a GPU yourself, build from source and run the tests against it (see below).
 

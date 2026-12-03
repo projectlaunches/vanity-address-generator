@@ -295,6 +295,19 @@ fn worker(pattern: &Base58Pattern, src: &str, index: usize, ctl: &Ctl, ready: &m
 mod tests {
     use super::*;
 
+    /// Writes the generated OpenCL sources to $ADDRGEN_DUMP_CL so other compilers can check them
+    /// (e.g. clang for AMD: `clang -x cl -cl-std=CL1.2 -target amdgcn-amd-amdhsa -mcpu=gfx1103 -c`).
+    #[test]
+    #[ignore]
+    fn dump_kernel_sources() {
+        let dir = std::path::PathBuf::from(std::env::var("ADDRGEN_DUMP_CL").expect("set ADDRGEN_DUMP_CL to a folder"));
+        std::fs::create_dir_all(&dir).unwrap();
+        for (name, pre, suf, ic) in [("sol_suffix", "", "pump", false), ("sol_prefix_suffix_anycase", "Ab", "pump", true), ("sol_prefix_ones", "11A", "", false)] {
+            let pat = Base58Pattern::new(pre, suf, ic).unwrap();
+            std::fs::write(dir.join(format!("{name}.cl")), source(&pat).unwrap()).unwrap();
+        }
+    }
+
     #[test]
     fn sha512_constants() {
         let k = sha512_k();

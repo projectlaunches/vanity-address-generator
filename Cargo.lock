@@ -112,7 +112,7 @@ dependencies = [
 
 [[package]]
 name = "address-create"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "addrgen-core",
  "addrgen-evm",
@@ -126,7 +126,7 @@ dependencies = [
 
 [[package]]
 name = "addrgen"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "addrgen-core",
  "addrgen-evm",
@@ -137,7 +137,7 @@ dependencies = [
 
 [[package]]
 name = "addrgen-core"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "bs58",
  "hex",
@@ -147,7 +147,7 @@ dependencies = [
 
 [[package]]
 name = "addrgen-evm"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "addrgen-core",
  "addrgen-gpu",
@@ -161,14 +161,14 @@ dependencies = [
 
 [[package]]
 name = "addrgen-gpu"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "ocl",
 ]
 
 [[package]]
 name = "addrgen-solana"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "addrgen-core",
  "addrgen-gpu",

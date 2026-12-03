@@ -3,7 +3,7 @@
 // Needs from the host: KPT (keys per thread), MAX_FOUND, SUF_N, SUF_MOD, SUF_MASKS, PRE_N, PRE_IV (intervals),
 // SHA512_K, addrgen_seed().
 
-inline void fe_mul(uint *r, const uint *a, const uint *b) {
+static inline void fe_mul(uint *r, const uint *a, const uint *b) {
     uint t[16];
     #pragma unroll
     for (int i = 0; i < 16; i++) t[i] = 0;
@@ -47,9 +47,9 @@ inline void fe_mul(uint *r, const uint *a, const uint *b) {
     }
 }
 
-inline void fe_sqr(uint *r, const uint *a) { fe_mul(r, a, a); }
+static inline void fe_sqr(uint *r, const uint *a) { fe_mul(r, a, a); }
 
-inline void fe_add(uint *r, const uint *a, const uint *b) {
+static inline void fe_add(uint *r, const uint *a, const uint *b) {
     ulong c = 0;
     #pragma unroll
     for (int i = 0; i < 8; i++) {
@@ -70,7 +70,7 @@ inline void fe_add(uint *r, const uint *a, const uint *b) {
 }
 
 // 32-bit borrow arithmetic only: Intel's compiler mis-handled the 64-bit "(t >> 63)" borrow version.
-inline void fe_sub(uint *r, const uint *a, const uint *b) {
+static inline void fe_sub(uint *r, const uint *a, const uint *b) {
     uint br = 0;
     #pragma unroll
     for (int i = 0; i < 8; i++) {
@@ -97,7 +97,7 @@ inline void fe_sub(uint *r, const uint *a, const uint *b) {
 }
 
 // Fully reduce to [0, p).
-inline void fe_normalize(uint *a) {
+static inline void fe_normalize(uint *a) {
     // fold bit 255: 2^255 = 19
     uint top = a[7] >> 31;
     a[7] &= 0x7fffffff;
@@ -125,17 +125,17 @@ inline void fe_normalize(uint *a) {
     }
 }
 
-inline void fe_copy(uint *r, const uint *a) {
+static inline void fe_copy(uint *r, const uint *a) {
     #pragma unroll
     for (int i = 0; i < 8; i++) r[i] = a[i];
 }
 
-inline void fe_sqr_n(uint *r, int n) {
+static inline void fe_sqr_n(uint *r, int n) {
     for (int j = 0; j < n; j++) fe_sqr(r, r);
 }
 
 // z^(p-2), the ref10 chain.
-inline void fe_inv(uint *out, const uint *z) {
+static inline void fe_inv(uint *out, const uint *z) {
     uint z2[8], z9[8], z11[8], z2_5_0[8], z2_10_0[8], z2_20_0[8], z2_50_0[8], z2_100_0[8], t[8];
     fe_sqr(z2, z);
     fe_sqr(t, z2); fe_sqr(t, t);
@@ -162,10 +162,10 @@ inline void fe_inv(uint *out, const uint *z) {
 #define CH(x, y, z) (((x) & (y)) ^ (~(x) & (z)))
 #define MAJ(x, y, z) (((x) & (y)) ^ ((x) & (z)) ^ ((y) & (z)))
 
-inline ulong bswap64(ulong x) { return as_ulong(as_uchar8(x).s76543210); }
+static inline ulong bswap64(ulong x) { return as_ulong(as_uchar8(x).s76543210); }
 
 // seed: 8 little-endian words. out: first 4 digest words (big-endian u64), i.e. digest bytes 0..32.
-inline void sha512_32(const uint *seed, ulong *out) {
+static inline void sha512_32(const uint *seed, ulong *out) {
     ulong w[16];
     #pragma unroll
     for (int i = 0; i < 4; i++) w[i] = bswap64((ulong)seed[2 * i] | ((ulong)seed[2 * i + 1] << 32));
@@ -196,7 +196,7 @@ inline void sha512_32(const uint *seed, ulong *out) {
 
 // ---- Fixed-base multiplication: radix 256, table[i][j] = j * 256^i * B as (y+x, y-x, 2dxy), 24 limbs ----
 // Result in projective X, Y, Z (T dropped at the end).
-inline void scalar_base(__global const uint *table, const ulong *dg, uint *X, uint *Y, uint *Z) {
+static inline void scalar_base(__global const uint *table, const ulong *dg, uint *X, uint *Y, uint *Z) {
     uint T[8], A[8], Bv[8], C[8], D[8], q[8];
     #pragma unroll
     for (int w = 0; w < 8; w++) { X[w] = 0; Y[w] = w == 0; Z[w] = w == 0; T[w] = 0; }
@@ -230,7 +230,7 @@ inline void scalar_base(__global const uint *table, const ulong *dg, uint *X, ui
     }
 }
 
-inline bool matches(const uint *pk) {
+static inline bool matches(const uint *pk) {
 #if SUF_N > 0
     {
         ulong r = 0;
@@ -269,7 +269,7 @@ inline bool matches(const uint *pk) {
 }
 
 // Compressed public key (32 bytes as 8 little-endian words) from projective X, Y and 1/Z.
-inline void compress(uint *pk, const uint *X, const uint *Y, const uint *zinv) {
+static inline void compress(uint *pk, const uint *X, const uint *Y, const uint *zinv) {
     uint x[8];
     fe_mul(x, X, zinv);
     fe_mul(pk, Y, zinv);

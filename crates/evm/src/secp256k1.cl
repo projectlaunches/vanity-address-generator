@@ -2,7 +2,7 @@
 // p = 2^256 - 0x1000003D1. Values are kept "weakly reduced" (< 2^256) and fully reduced only before hashing.
 // Needs: H (points per side), MAX_FOUND, CREATE (0/1), KECCAK_F_UNROLLED.
 
-inline void fe_mul(uint *r, const uint *a, const uint *b) {
+static inline void fe_mul(uint *r, const uint *a, const uint *b) {
     uint t[16];
     #pragma unroll
     for (int i = 0; i < 16; i++) t[i] = 0;
@@ -64,10 +64,10 @@ inline void fe_mul(uint *r, const uint *a, const uint *b) {
     }
 }
 
-inline void fe_sqr(uint *r, const uint *a) { fe_mul(r, a, a); }
+static inline void fe_sqr(uint *r, const uint *a) { fe_mul(r, a, a); }
 
 // 32-bit borrow arithmetic only: Intel's compiler mis-handled the 64-bit "(t >> 63)" borrow version.
-inline void fe_sub(uint *r, const uint *a, const uint *b) {
+static inline void fe_sub(uint *r, const uint *a, const uint *b) {
     uint br = 0;
     #pragma unroll
     for (int i = 0; i < 8; i++) {
@@ -94,7 +94,7 @@ inline void fe_sub(uint *r, const uint *a, const uint *b) {
     }
 }
 
-inline void fe_add(uint *r, const uint *a, const uint *b) {
+static inline void fe_add(uint *r, const uint *a, const uint *b) {
     ulong c = 0;
     #pragma unroll
     for (int i = 0; i < 8; i++) {
@@ -118,7 +118,7 @@ inline void fe_add(uint *r, const uint *a, const uint *b) {
 }
 
 // Fully reduce to [0, p).
-inline void fe_normalize(uint *a) {
+static inline void fe_normalize(uint *a) {
     bool ge = a[7] == 0xffffffff && a[6] == 0xffffffff && a[5] == 0xffffffff && a[4] == 0xffffffff && a[3] == 0xffffffff &&
               a[2] == 0xffffffff && (a[1] > 0xfffffffe || (a[1] == 0xfffffffe && a[0] >= 0xfffffc2f));
     if (ge) {
@@ -136,17 +136,17 @@ inline void fe_normalize(uint *a) {
     }
 }
 
-inline void fe_sqr_n(uint *r, int n) {
+static inline void fe_sqr_n(uint *r, int n) {
     for (int j = 0; j < n; j++) fe_sqr(r, r);
 }
 
-inline void fe_copy(uint *r, const uint *a) {
+static inline void fe_copy(uint *r, const uint *a) {
     #pragma unroll
     for (int i = 0; i < 8; i++) r[i] = a[i];
 }
 
 // a^(p-2), the addition chain from libsecp256k1.
-inline void fe_inv(uint *r, const uint *a) {
+static inline void fe_inv(uint *r, const uint *a) {
     uint x2[8], x3[8], x6[8], x9[8], x11[8], x22[8], x44[8], x88[8], x176[8], x220[8], x223[8], t1[8];
     fe_sqr(x2, a); fe_mul(x2, x2, a);
     fe_sqr(x3, x2); fe_mul(x3, x3, a);
@@ -165,7 +165,7 @@ inline void fe_inv(uint *r, const uint *a) {
     fe_sqr_n(t1, 2); fe_mul(r, t1, a);
 }
 
-inline uint bswap32(uint x) { return as_uint(as_uchar4(x).wzyx); }
+static inline uint bswap32(uint x) { return as_uint(as_uchar4(x).wzyx); }
 // Big-endian 32-byte encoding of limbs (hi, lo) as one little-endian keccak lane.
 #define LANE(v, hi, lo) ((ulong)bswap32(v[hi]) | ((ulong)bswap32(v[lo]) << 32))
 
@@ -174,7 +174,7 @@ typedef struct {
     ulong t0, t2, t3; // CREATE: constant RLP bytes in block lanes 0, 2, 3
 } Target;
 
-inline void check(uint *x, uint *y, int off, uint gid, const Target *tg, __global uint *count, __global ulong *found) {
+static inline void check(uint *x, uint *y, int off, uint gid, const Target *tg, __global uint *count, __global ulong *found) {
     fe_normalize(x);
     fe_normalize(y);
     ulong a0 = LANE(x, 7, 6), a1 = LANE(x, 5, 4), a2 = LANE(x, 3, 2), a3 = LANE(x, 1, 0);

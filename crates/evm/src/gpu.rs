@@ -191,6 +191,17 @@ mod tests {
         }
     }
 
+    /// Writes the generated OpenCL sources to $ADDRGEN_DUMP_CL so other compilers can check them.
+    #[test]
+    #[ignore]
+    fn dump_kernel_sources() {
+        let dir = std::path::PathBuf::from(std::env::var("ADDRGEN_DUMP_CL").expect("set ADDRGEN_DUMP_CL to a folder"));
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(dir.join("evm_create2.cl"), create2_source()).unwrap();
+        std::fs::write(dir.join("evm_wallet.cl"), crate::gpu_keys::source(false)).unwrap();
+        std::fs::write(dir.join("evm_create.cl"), crate::gpu_keys::source(true)).unwrap();
+    }
+
     #[test]
     fn gpu_create2_finds_verified_salts() {
         let Some(g) = addrgen_gpu::test_device() else {

@@ -1,0 +1,13 @@
+[package]
+name = "addrgen-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Shared pieces: patterns, secure randomness, run control"
+
+[dependencies]
+bs58.workspace = true
+hex.workspace = true
+rand.workspace = true
+tiny-keccak.workspace = true

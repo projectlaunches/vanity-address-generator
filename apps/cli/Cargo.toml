@@ -1,0 +1,14 @@
+[package]
+name = "addrgen"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Address grinder command line (Solana vanity, EVM vanity, CREATE, CREATE2) on CPU or GPU"
+
+[dependencies]
+addrgen-core.workspace = true
+addrgen-gpu.workspace = true
+addrgen-solana.workspace = true
+addrgen-evm.workspace = true
+hex.workspace = true

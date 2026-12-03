@@ -1,0 +1,7 @@
+# Build output
+/target/
+/dist/
+
+# Never commit generated wallets: these hold private keys
+*.csv
+*.json

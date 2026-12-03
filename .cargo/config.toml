@@ -1,0 +1,3 @@
+# Release binaries must run on any x86-64 PC, so no "target-cpu=native" here.
+# (Crypto crates pick AVX2 etc. at runtime where available; the heavy lifting is on the GPU anyway.)
+# For a build that only runs on your own machine, set RUSTFLAGS="-C target-cpu=native".

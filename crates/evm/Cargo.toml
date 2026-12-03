@@ -1,0 +1,19 @@
+[package]
+name = "addrgen-evm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "EVM address grinders: wallet vanity, CREATE (deployer nonce) vanity, CREATE2 salt vanity, mass wallets"
+
+[dependencies]
+addrgen-core.workspace = true
+addrgen-gpu.workspace = true
+k256 = { workspace = true, features = ["expose-field"] }
+tiny-keccak.workspace = true
+hex.workspace = true
+rand.workspace = true
+ocl.workspace = true
+
+[dev-dependencies]
+secp256k1.workspace = true

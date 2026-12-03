@@ -1,0 +1,23 @@
+[package]
+name = "address-create"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Address Create: Solana / EVM vanity, CREATE, CREATE2 and bulk wallets on CPU or GPU"
+
+[[bin]]
+name = "AddressCreate"
+path = "src/main.rs"
+
+[dependencies]
+addrgen-core.workspace = true
+addrgen-gpu.workspace = true
+addrgen-solana.workspace = true
+addrgen-evm.workspace = true
+hex.workspace = true
+eframe.workspace = true
+rfd.workspace = true
+
+[build-dependencies]
+winresource = "0.1"

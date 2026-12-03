@@ -107,7 +107,17 @@ cargo build --release
 cargo test --workspace --release
 ```
 
-The binaries land in `target\release\`. Release builds are portable across CPUs. For a build tuned to your own CPU only, set `RUSTFLAGS=-C target-cpu=native` first.
+The binaries land in `target\release\`. These builds are portable: they run on any 64-bit Intel or AMD PC, like the release downloads.
+
+### Building for your own CPU (more CPU speed)
+
+If you grind on the CPU, you can build exes tuned to your exact processor:
+
+```powershell
+$env:RUSTFLAGS = "-C target-cpu=native"; cargo build --release
+```
+
+On the test laptop this made Solana CPU about 25% faster (245K/s → 310K/s) but EVM CPU slower (6.4M/s → 4.9M/s). Compare both builds with `addrgen sol --device cpu --bench 10` (and `evm`) and keep whichever wins for what you use. GPU speed is the same either way. A build like this may crash on other PCs, so don't share it.
 
 The tests include GPU-vs-CPU checks of every GPU kernel. They use the fastest GPU, or the GPU you pick by index (from `addrgen devices`):
 
